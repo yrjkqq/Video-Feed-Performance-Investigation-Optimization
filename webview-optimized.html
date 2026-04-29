@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Detail</title>
+
+  <!-- DNS resolution for asset hosts — eliminates ~20-120ms lookup latency -->
+  <link rel="dns-prefetch" href="//cdn.example.com" />
+  <link rel="dns-prefetch" href="//media.example.com" />
+
+  <!-- TCP + TLS pre-connection — eliminates handshake time for critical hosts -->
+  <link rel="preconnect" href="https://cdn.example.com" crossorigin />
+  <link rel="preconnect" href="https://media.example.com" crossorigin />
+
+  <!-- Preload the cover image — it is the LCP candidate -->
+  <link rel="preload" as="image" href="https://cdn.example.com/covers/video-1.jpg" />
+</head>
+<body>
+  <!-- Cover image loads immediately (preloaded above) -->
+  <img
+    src="https://cdn.example.com/covers/video-1.jpg"
+    alt="Video cover"
+    width="640"
+    height="360"
+  />
+
+  <!--
+    preload="none"  — browser will not speculatively fetch the video file
+    poster          — shows cover while video is not loaded
+    User must explicitly play; avoids wasting bandwidth on a page the user
+    may leave without watching.
+  -->
+  <video
+    src="https://media.example.com/videos/video-1.mp4"
+    preload="none"
+    poster="https://cdn.example.com/covers/video-1.jpg"
+    controls
+    width="640"
+    height="360"
+  ></video>
+</body>
+</html>
